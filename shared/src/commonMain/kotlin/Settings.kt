@@ -34,7 +34,7 @@ class Settings(text: String = "") {
         const val SIZE = "pc.size"; const val FULL = "pc.full"; const val VOLUME = "volume.keys"; const val OVERLAY = "overlay"; const val ZONE = "zone"
         /** Inset the phone's picture beyond Android's back and home gesture areas. */
         const val GESTURES = "screen.gestures"
-        /** Minimum GPU clock as a percentage while Turnip has work; counts from the next start. */
+        /** Requested minimum GPU clock as a percentage of the stock maximum while Turnip has work; counts from the next start. */
         const val GPU_FLOOR = "gpu.floor"
         /** How rich HarmonyOS draws glass: 0 all of it, 1 less, 2 the least, "firmware" what this model has of itself. */
         const val GLASS = "glass"

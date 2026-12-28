@@ -453,10 +453,11 @@
     <string name="gesture_safe_screen">ジェスチャー用の余白</string>
     <string name="gesture_safe_screen_hint">HarmonyOSのスワイプがAndroidの「戻る」や「ホーム」と重ならないようにします。次回の起動から。</string>
     <string name="gpu_clock_floor">描画中のGPUクロック</string>
-    <string name="gpu_floor_hint">高くするとカクつきが減る場合がありますが、電池を多く使い、熱くなることがあります。次回の起動から。</string>
+    <string name="gpu_floor_hint">端末本来の最高クロックまで。オーバークロックではありません。カーネルによる拒否や熱制限があります。電池消費や発熱が増える場合があります。次回の起動から。</string>
     <string name="gpu_standard">標準 · 45%</string>
     <string name="gpu_higher">高め · 60%</string>
-    <string name="gpu_highest">最高 · 75%</string>
+    <string name="gpu_highest">高 · 75%</string>
+    <string name="gpu_stock_max">定格最大 · 100%</string>
     <string name="glass">ガラス表現</string>
     <string name="full">完全版</string>
     <string name="less">控えめ</string>

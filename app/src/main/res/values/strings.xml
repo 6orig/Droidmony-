@@ -492,10 +492,11 @@
     <string name="gesture_safe_screen">Space for gestures</string>
     <string name="gesture_safe_screen_hint">A small border keeps HarmonyOS swipes away from Android\'s back and home edges. From the next start.</string>
     <string name="gpu_clock_floor">GPU clock while drawing</string>
-    <string name="gpu_floor_hint">Higher may reduce stutter, but uses more power and can make the phone hotter. From the next start.</string>
+    <string name="gpu_floor_hint">Up to the phone\'s stock maximum, not an overclock. The kernel may refuse or throttle it. Higher settings may use more battery and cause heat. From the next start.</string>
     <string name="gpu_standard">Standard · 45%</string>
     <string name="gpu_higher">Higher · 60%</string>
-    <string name="gpu_highest">Highest · 75%</string>
+    <string name="gpu_highest">High · 75%</string>
+    <string name="gpu_stock_max">Stock max · 100%</string>
     <string name="glass">Glass</string>
     <string name="full">Full</string>
     <string name="less">Less</string>

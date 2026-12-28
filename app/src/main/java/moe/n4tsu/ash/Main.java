@@ -130,8 +130,8 @@ public class Main extends Activity implements SurfaceHolder.Callback, View.OnTou
   static int track; static void ev(java.nio.ByteBuffer o, long t, int type, int code, int v) { o.putLong(t / 1000000000).putLong(t % 1000000000 / 1000).putShort((short) type).putShort((short) code).putInt(v); }
   public void onBackPressed() { key(158); }  // older Androids; the newer ones ask the callback set in onCreate
   /** HarmonyOS' own description of the screen belongs to the phone the ROM was made for: size of things (a phone is 360 units wide) and the place of the camera hole come from this one. */
-  void screen() throws IOException { int floor = conf.number(droidmony.Settings.GPU_FLOOR, 45); if (floor != 45 && floor != 60 && floor != 75) floor = 45;
-    File gpu = new File(root, "vendor/etc/gpu_floor"); gpu.getParentFile().mkdirs(); put(gpu, floor + "\n"); // Turnip reads it when a drawing context opens
+  void screen() throws IOException { int floor = droidmony.GpuFloor.selected(conf.get(droidmony.Settings.GPU_FLOOR));
+    File gpu = new File(root, "vendor/etc/gpu_floor"); gpu.getParentFile().mkdirs(); put(gpu, floor + "\n"); // Turnip reads it when a drawing context opens; no clock above the stock maximum
     File f = new File(root, "sys_prod/etc/window/resources/display_manager_config.xml"), o = new File(base, "display_manager_config.xml"); if (!f.exists()) return; if (!o.exists()) java.nio.file.Files.copy(f.toPath(), o.toPath());
     android.graphics.Rect b = getWindowManager().getMaximumWindowMetrics().getBounds(), k = null; int w = Math.min(width, height); DisplayCutout c = getDisplay().getCutout(); if (!pc && !conf.on(droidmony.Settings.GESTURES) && c != null && b.width() < b.height() && !c.getBoundingRectTop().isEmpty()) k = c.getBoundingRectTop();
     String s = new String(java.nio.file.Files.readAllBytes(o.toPath())); s = s.replaceFirst("<dpi>\\d+</dpi>", "<dpi>" + Math.max(80, Math.min(640, pc ? Math.round(Math.min(width, height) * 160f / Math.max(300, conf.number("pc.size", 600))) : Math.round(w * 160f / 360))) + "</dpi>");
