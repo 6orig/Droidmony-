@@ -27,9 +27,12 @@ import java.io.File
         Group(t(R.string.display)) {
             if (d.pc) { choice(R.drawable.ic_laptop_mac, t(R.string.size_of_the_desktop), listOf("480" to l.t(R.string.large_text), "600" to l.t(R.string.usual), "720" to l.t(R.string.wide), "840" to l.t(R.string.widest)), s[Settings.SIZE]) { set(Settings.SIZE, it) }
                 switch(R.drawable.ic_fullscreen, t(R.string.full_screen), t(R.string.also_beside_the_camera), s.on(Settings.FULL), set = yes(Settings.FULL)) }
+            else switch(R.drawable.ic_fullscreen, t(R.string.gesture_safe_screen), t(R.string.gesture_safe_screen_hint), s.on(Settings.GESTURES), set = yes(Settings.GESTURES))
             choice(R.drawable.ic_layers, t(R.string.glass), listOf("0" to l.t(R.string.full), "1" to l.t(R.string.less), "2" to l.t(R.string.least), "firmware" to l.t(R.string.as_the_model)), s[Settings.GLASS]) { set(Settings.GLASS, it) }
             if (android.os.Build.VERSION.SDK_INT >= 34) switch(R.drawable.ic_contrast, "HDR", t(R.string.bright_parts_of_photos_and), s.on(Settings.HDR), set = yes(Settings.HDR))
             switch(R.drawable.ic_visibility, t(R.string.keep_the_screen_on), null, s.on(Settings.AWAKE), set = yes(Settings.AWAKE)) }
+        Group(t(R.string.performance), t(R.string.gpu_floor_hint)) {
+            choice(R.drawable.ic_speed, t(R.string.gpu_clock_floor), listOf("45" to l.t(R.string.gpu_standard), "60" to l.t(R.string.gpu_higher), "75" to l.t(R.string.gpu_highest)), s[Settings.GPU_FLOOR]) { set(Settings.GPU_FLOOR, it) } }
         Group(t(R.string.devices)) {
             switch(R.drawable.ic_camera, t(R.string.camera), null, s.on(Settings.CAMERA)) { set(Settings.CAMERA, if (it) "1" else "0"); if (it) home?.ask(Manifest.permission.CAMERA) }
             if (s.on(Settings.CAMERA)) { choice(R.drawable.ic_palette, t(R.string.colours), Look.all.map { it.id to l.t(it.text) }, s[Settings.LOOK]) { set(Settings.LOOK, it) }

@@ -45,7 +45,7 @@ What the user changes goes into `/proc/dsmm/dsl`, a file of parameters that init
 
 ## The app's pages
 Written in Compose (Material 3 Expressive) with the shared logic in `shared/`. The texts are Android's own string resources, one file for each language (`res/values*/strings.xml`, [translating.md](translating.md)); `shared/` holds none, and `Words.kt` says what its things are called. Beside starting and stopping they show:
-* **the live picture** in the device's frame: the page's surface is handed to HarmonyOS' process, which draws into it directly, at most 30 pictures a second and only while HarmonyOS' own window is not seen. Asleep or switched off: the last picture, in grey (`devices/ID.jpg`);
+* **the live picture** in the device's frame: the page's surface is handed to HarmonyOS' process, which draws into it directly, at most 60 pictures a second and only while HarmonyOS' own window is not seen. Asleep or switched off: the last picture, in grey (`devices/ID.jpg`);
 * **the chip's temperature and the power** taken from Android's sensors and battery; while the phone is charged the consumption cannot be known and is not shown;
 * **the sleep screen** (`Asleep.kt`): a slider that presses HarmonyOS' power button.
 Unsigned HAPs are signed on the phone (`Signer.kt`: HAP signature version 3 and the code signature with its fs-verity tree).

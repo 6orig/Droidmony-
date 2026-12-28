@@ -21,7 +21,7 @@ private object Line : ServiceConnection { var end by mutableStateOf<IBinder?>(nu
 /** How large the screen of the running HarmonyOS is, once that is known. */
 @Composable fun screenSize(): IntSize? { val c = LocalContext.current; SideEffect { Line.tie(c) }; val e = Line.end; val z by produceState<IntSize?>(null, e) { value = null; if (e != null) while (true) { value = withContext(Dispatchers.IO) { Line.ask(1) { IntSize(readInt(), readInt()) } }?.takeIf { it.width > 0 && it.height > 0 }; delay(1000) } }; return z }
 
-/** HarmonyOS' screen itself, small: it draws straight into this view, at 30 pictures a second at most; with the page gone nothing is drawn. Android scales it, nothing is copied. */
+/** HarmonyOS' screen itself, small: it draws straight into this view, at 60 pictures a second at most; with the page gone nothing is drawn. Android scales it, nothing is copied. */
 @Composable fun Mirrored(size: IntSize, modifier: Modifier, drawn: (Boolean) -> Unit) { var surface by remember { mutableStateOf<Surface?>(null) }
     LaunchedEffect(surface, Line.end) { val s = surface; drawn(false); if (s != null) while (true) { if (withContext(Dispatchers.IO) { s.isValid && Line.ask(2, { s.writeToParcel(this, 0) }) { readInt() } == 1 }) { delay(250); drawn(true); break }; delay(300) } }
     key(size) { AndroidView({ c -> SurfaceView(c).apply { holder.setFixedSize(size.width, size.height); holder.addCallback(object : SurfaceHolder.Callback {

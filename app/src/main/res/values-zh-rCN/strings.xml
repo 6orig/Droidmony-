@@ -450,6 +450,13 @@
     <string name="widest">最大</string>
     <string name="full_screen">全屏</string>
     <string name="also_beside_the_camera">摄像头开孔周围也用于显示</string>
+    <string name="gesture_safe_screen">手势操作留白</string>
+    <string name="gesture_safe_screen_hint">为HarmonyOS画面留出边距，避免滑动时触发Android的返回或主页手势。下次启动生效。</string>
+    <string name="gpu_clock_floor">绘制时GPU最低频率</string>
+    <string name="gpu_floor_hint">调高后可能减少卡顿，但会增加耗电和发热。下次启动生效。</string>
+    <string name="gpu_standard">标准 · 45%</string>
+    <string name="gpu_higher">较高 · 60%</string>
+    <string name="gpu_highest">最高 · 75%</string>
     <string name="glass">玻璃效果</string>
     <string name="full">完整</string>
     <string name="less">适中</string>
